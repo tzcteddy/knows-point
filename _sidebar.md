@@ -185,6 +185,7 @@
   - [threejs 模型转换](杂谈/threejs模型转换)
   - [本地服务解析velocity](杂谈/本地服务解析velocity)
   - [hermes](杂谈/hermes.md)
+  - [deepseekharness 插件机制](杂谈/deepseekharness插件机制.md)
 - [设计模式](设计模式/)
   - [UML 统一建模语言](设计模式/UML统一建模语言)
   - [面向对象设计原则](设计模式/面向对象设计原则)

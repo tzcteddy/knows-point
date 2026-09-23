@@ -12,16 +12,16 @@
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta http-equiv="expires" content="0">
     <meta name=”apple-itunes-app” content="app-id=myAppStoreID, affiliate-data=myAffiliateData, app-argument=myURL">
-    <link rel="stylesheet" href="./static/css/vue.css">
-    <!-- <link rel="stylesheet" href="./static/css/d.css"> -->
-    <!-- <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/buble.css"> -->
-    <!-- <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/dark.css"> -->
-    <!-- <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/pure.css"> -->
-    <!-- <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/dolphin.css"> -->
+
     <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="./static/css/core.min.css"/>
+    <!-- <link rel="stylesheet" href="./static/css/vue.css"> -->
+
     <link rel="stylesheet" href="./static/lib/docsify-top-banner-plugin.css" />
     <link rel="stylesheet" href="./static/css/swiper.css">
     <link rel="stylesheet" href="./static/index.css">
+    <link rel="stylesheet" href="./static/css/mermaid.min.css">
+    <script src="./static/lib/docsify-mermaid.js"></script>
     <script>
         var _hmt = _hmt || [];
         (function() {
@@ -34,13 +34,13 @@
 </head>
 
 <body>
-    <nav class="app-nav no-badge">
-        <ul>
+    <!-- <nav class="app-nav no-badge"> -->
+        <!-- <ul>
             <li class="app-name">
                 <img class="logo" src="./static/knows-point.png" data-origin="static/logo.png" alt="对点">
                 <h2 class="name">对点</h2>
             </li>
-        </ul>
+        </ul> -->
         <!-- <div class="news swiper-container">
             <span class="news-icon">热搜:</span>
             <div class="swiper-wrapper">
@@ -49,15 +49,15 @@
                 <p class="swiper-slide news-item">关于WEBRCT</p>
             </div>
         </div> -->
-        <div class="news swiper-container ">
+        <!-- <div class="news swiper-container ">
           <span class="news-icon">技术:</span>
           <div class="swiper-wrapper">
               <p class="swiper-slide news-item">是时候了解WebIDL</p>
               <p class="swiper-slide news-item">基于WASM的文件上传</p>
               <p class="swiper-slide news-item">关于WEBRCT</p>
           </div>
-      </div>
-    </nav>
+      </div> -->
+    <!-- </nav> -->
     <div id="app">Please wait...</div>
     <script>
         // document.onreadystatechange=function(event){
@@ -65,15 +65,32 @@
         //         window.location.href='/error.html'
         //     }
         // }
+        let num = 0;
+        mermaid.initialize({ startOnLoad: false });
         window.$docsify = {
             //maxLevel: 6,
+            markdown: {
+                renderer: {
+                code({ text, lang }) {
+                    if (lang === 'mermaid') {
+                    return /* html */ `
+                        <div class="mermaid">${mermaid.render(
+                        'mermaid-svg-' + num++,
+                        text,
+                        )}</div>
+                    `;
+                    }
+                    return this.origin.code.apply(this, arguments);
+                },
+                },
+            },
             coverpage: true,
             // repo: '',
             loadSidebar: true,
-            //   loadNavbar:false,
-            //   autoHeader:true,
-            //   logo:'./static/logo.png',
-            //   name: '对点儿',
+            loadNavbar:false,
+            autoHeader:true,
+            logo:'./static/knows-point.png',
+            name: '对点儿',
             themeColor: '#e60000',
             subMaxLevel: 2,
             onlyCover: true,
@@ -124,9 +141,8 @@
     <script src="./static/lib/zoom-image.js" defer></script>
     <script src="./static/lib/prism-bash.js" defer></script>
     <script src="./static/lib/prism-typescript.js" defer></script>
-    <script src="./static/lib/prism-javascript.min.js" defer></script>
     <script src="./static/lib/swiper.min.js" defer></script>
     <script src="./static/lib/docsify-top-banner-plugin.js" defer></script>
     <!-- <script src="https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.js"></script> -->
-    <script src='./static/index.js'></script>
+    <!-- <script src='./static/index.js'></script> -->
 </html>
